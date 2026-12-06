@@ -1,0 +1,347 @@
+:root {
+  --bg: #e4ece7;
+  --bg-ink: #d5e3db;
+  --card: #f6f5f1;
+  --field: #fffcf7;
+  --ink: #17211e;
+  --muted: #4e5a54;
+  --line: #d5ddd6;
+  --accent: #0e6b4f;
+  --accent-soft: #e5f4ee;
+  --warn: #8a5a10;
+  --warn-bar: #c4841d;
+  --over: #8f1d1d;
+  --over-soft: #f8e4e1;
+  --shadow: 0 18px 40px rgba(23, 40, 32, 0.08);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121614;
+    --bg-ink: #1b2420;
+    --card: #1c221f;
+    --field: #151a18;
+    --ink: #f3f1ea;
+    --muted: #c2bbb0;
+    --line: #313a35;
+    --accent: #7ddec0;
+    --accent-soft: #1a3330;
+    --warn: #f0c27a;
+    --warn-bar: #e0a84a;
+    --over: #ffb0a8;
+    --over-soft: #3a2220;
+    --shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    color-scheme: dark;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at top left, var(--bg-ink), transparent 42%),
+    var(--bg);
+  font-family: "Avenir Next", "Segoe UI", "PingFang SC", "Hiragino Sans GB",
+    "Noto Sans SC", "Noto Sans CJK SC", "Microsoft YaHei", "WenQuanYi Micro Hei",
+    "Droid Sans Fallback", sans-serif;
+  line-height: 1.5;
+}
+
+.page {
+  width: min(760px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 2.5rem 0 3rem;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: flex-start;
+  margin-bottom: 1.25rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.35rem;
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+h1,
+h2 {
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 2.7rem);
+}
+
+h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.05rem;
+}
+
+.lede,
+footer p,
+.rules p {
+  color: var(--muted);
+}
+
+.lede {
+  margin: 0.55rem 0 0;
+  max-width: 38rem;
+}
+
+.lang,
+.chip,
+summary {
+  font: inherit;
+}
+
+.lang,
+.chip {
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 0.4rem 0.8rem;
+  cursor: pointer;
+}
+
+.lang {
+  flex: none;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  padding: 1rem 1rem 1.1rem;
+  margin-bottom: 0.9rem;
+}
+
+.card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 0.45rem;
+}
+
+label {
+  font-weight: 650;
+}
+
+textarea {
+  width: 100%;
+  min-height: 11rem;
+  resize: vertical;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0.9rem 1rem;
+  background: var(--field);
+  color: inherit;
+  font: inherit;
+  line-height: 1.55;
+}
+
+.composer.is-close textarea {
+  border-color: var(--warn-bar);
+}
+
+.composer.is-over textarea {
+  border-color: var(--over);
+  background: var(--over-soft);
+}
+
+.meter {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 1rem;
+  align-items: end;
+  margin-top: 0.9rem;
+}
+
+.track {
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+#bar {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--accent);
+}
+
+.composer.is-close #bar {
+  background: var(--warn-bar);
+}
+
+.composer.is-over #bar {
+  background: var(--over);
+}
+
+#status {
+  margin: 0.45rem 0 0;
+  color: var(--muted);
+  min-height: 1.5em;
+}
+
+.count {
+  margin: 0;
+  text-align: right;
+}
+
+#remaining {
+  display: block;
+  font-size: 3rem;
+  line-height: 0.9;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+}
+
+.composer.is-close #remaining {
+  color: var(--warn);
+}
+
+.composer.is-over #remaining {
+  color: var(--over);
+}
+
+#count-caption {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.6rem;
+  margin: 0.95rem 0 0;
+}
+
+.stats div {
+  background: var(--accent-soft);
+  border-radius: 12px;
+  padding: 0.55rem 0.7rem;
+}
+
+.stats dt {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.stats dd {
+  margin: 0.1rem 0 0;
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+}
+
+.examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  align-items: center;
+  margin-top: 0.9rem;
+}
+
+#examples-label {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+#example-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.preview {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  min-height: 4.5rem;
+  font-size: 1.05rem;
+}
+
+.preview.is-empty {
+  color: var(--muted);
+}
+
+.preview .link {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  background: var(--accent-soft);
+  border-radius: 0.2em;
+}
+
+.rules summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+
+.rules ul {
+  margin: 0.7rem 0 0;
+  padding-left: 1.15rem;
+}
+
+.rules li + li {
+  margin-top: 0.4rem;
+}
+
+footer p {
+  margin: 0.2rem 0 0;
+  font-size: 0.92rem;
+}
+
+button:focus-visible,
+textarea:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  .page {
+    width: min(100% - 1.25rem, 760px);
+    padding-top: 1.25rem;
+  }
+
+  .top {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .lang {
+    justify-self: start;
+  }
+
+  .meter,
+  .stats {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .count {
+    text-align: left;
+  }
+
+  #remaining {
+    font-size: 2.6rem;
+  }
+}
